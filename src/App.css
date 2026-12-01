@@ -1,0 +1,52 @@
+/* ---------- Backgrounds ---------- */
+.page { position:relative; min-height:100vh; min-height:100dvh; overflow:hidden; }
+.bg-welcome { background:linear-gradient(135deg,#fff 0%,#ffe4ef 40%,#ffb3d1 100%); }
+.bg-question { background:radial-gradient(circle at 20% 20%,#ffd0e2 0,transparent 45%),radial-gradient(circle at 80% 80%,#ff8fb8 0,transparent 50%),linear-gradient(160deg,#fff0f6,#ff9ec4); }
+.bg-success-love { background:linear-gradient(160deg,#fff7fb,#ffc2da 45%,#ff7aa8); background-size:200% 200%; animation:bgShift 10s ease-in-out infinite; }
+@keyframes bgShift { 0%,100%{background-position:0 0} 50%{background-position:100% 100%} }
+
+/* ---------- Card & buttons ---------- */
+.glass-card { background:rgba(255,255,255,.65); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.8); border-radius:28px; padding:2rem 1.5rem; box-shadow:0 20px 50px rgba(225,29,116,.25); }
+.btn-love { background:linear-gradient(135deg,#ff5c9a,#e11d74); color:#fff; border:0; border-radius:50px; padding:.8rem 2rem; font-weight:600; box-shadow:0 8px 20px rgba(225,29,116,.4); transition:transform .2s ease, box-shadow .2s ease; }
+.btn-love:hover, .btn-love:focus { color:#fff; transform:translateY(-2px) scale(1.04); box-shadow:0 12px 26px rgba(225,29,116,.5); }
+.love-input { border-color:#ffb3d1; border-radius:0 50px 50px 0 !important; }
+.love-input:focus { border-color:var(--rose); box-shadow:0 0 0 .25rem rgba(225,29,116,.2); }
+.love-addon { background:#fff; color:var(--rose); border-color:#ffb3d1; border-radius:50px 0 0 50px !important; }
+.note { color:var(--rose-deep); font-weight:600; animation:fadeUp .5s ease both; }
+
+/* ---------- Challenge buttons ---------- */
+.btn-zone { position:relative; min-height:64px; z-index:5; }
+.yes-btn { position:relative; z-index:20; }
+.no-btn { border-radius:50px; background:#fff; border:2px solid var(--pink); color:var(--rose-deep); font-weight:600;
+  transition:left .45s cubic-bezier(.34,1.56,.64,1), top .45s cubic-bezier(.34,1.56,.64,1), transform .2s; z-index:10; touch-action:manipulation; }
+.no-btn.is-moving { position:fixed; animation:wiggle .5s ease; }
+.no-placeholder { height:0; }
+@keyframes wiggle { 0%,100%{rotate:0deg} 25%{rotate:-12deg} 75%{rotate:12deg} }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+.pulse-soft { animation:pulse 2.4s ease-in-out infinite; }
+
+/* ---------- Floating layer ---------- */
+.float-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+.petal { position:absolute; top:-10%; background:linear-gradient(135deg,#ff7aa8,#e11d74); border-radius:150% 0 150% 0; opacity:.8; will-change:transform; animation:fall linear infinite; }
+.petal-b { background:linear-gradient(135deg,#ffc2da,#ff8fb8); border-radius:0 150% 0 150%; }
+@keyframes fall { 0%{transform:translate3d(0,-10vh,0) rotate(0)} 50%{transform:translate3d(60px,55vh,0) rotate(180deg)} 100%{transform:translate3d(-30px,110vh,0) rotate(360deg)} }
+.float-heart { position:absolute; bottom:-10%; opacity:.85; will-change:transform; animation:rise linear infinite; }
+@keyframes rise { 0%{transform:translate3d(0,0,0) scale(.7); opacity:0} 15%{opacity:.9} 100%{transform:translate3d(30px,-115vh,0) scale(1.2); opacity:0} }
+.flower-row { position:absolute; bottom:-6px; left:0; right:0; display:flex; justify-content:space-around; font-size:clamp(1.8rem,6vw,3rem); }
+.flower { display:inline-block; transform-origin:bottom center; animation:sway 3s ease-in-out infinite; }
+@keyframes sway { 0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} }
+
+/* ---------- Success ---------- */
+.bloom-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; font-size:clamp(2rem,8vw,3.2rem); }
+.bloom { display:inline-block; transform:scale(0) rotate(-120deg); animation:bloom 1s cubic-bezier(.34,1.56,.64,1) forwards, sway 3s ease-in-out 1.2s infinite; }
+@keyframes bloom { to { transform:scale(1) rotate(0); } }
+.love-line { opacity:0; animation:fadeUp .9s ease forwards; font-size:1.05rem; margin-bottom:.7rem; }
+.forever { font-family:'Dancing Script',cursive; font-size:2.2rem; color:var(--rose-deep); }
+.sparkles { position:absolute; inset:0; pointer-events:none; z-index:1; }
+.sparkles i { position:absolute; font-style:normal; opacity:0; animation:twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:0; transform:scale(.5)} 50%{opacity:1; transform:scale(1.2)} }
+
+/* ---------- Shared ---------- */
+.fade-up { animation:fadeUp .9s ease both; }
+@keyframes fadeUp { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none} }
+@media (prefers-reduced-motion:reduce) { .petal,.float-heart,.sparkles i,.flower { animation-duration:30s; } }

@@ -1,0 +1,8 @@
+:root { --rose:#e11d74; --rose-deep:#be123c; --pink:#ff9ec4; --blush:#ffe4ef; }
+* { -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body { margin:0; font-family:'Poppins',system-ui,sans-serif; color:#5b2342; overflow-x:hidden; }
+.script-title { font-family:'Dancing Script',cursive; font-weight:700; color:var(--rose-deep); font-size:clamp(2rem,7vw,3rem); line-height:1.15; }
+.script-title.big { font-size:clamp(2.3rem,9vw,4rem); }
+.lead-text { font-size:1.35rem; margin-bottom:1.25rem; }
+.name-tag { font-family:'Dancing Script',cursive; font-size:1.8rem; color:var(--rose); margin:0; }
